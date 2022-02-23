@@ -52,8 +52,8 @@ class Discussion extends Record {
     public $id;
     public $user_id;
     public $title;
-	public $created_at;
-	public $updated_at;
+    public $created_at;
+    public $updated_at;
 }
 ```
 
