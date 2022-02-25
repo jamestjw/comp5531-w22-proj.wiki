@@ -67,4 +67,10 @@ $discussion->discussion_messages # This would return Array<DiscussionMessage>
 ```
 
 #### setter
-TODO
+Associations can be assigned really easily like so, 
+
+``` php
+$discussion = Discussion::getAll()[0];
+$discussion->discussion_messages = array(new DiscussionMessage());
+$discussion->save() // This saves the discussion and the associated DiscussionMessage while attaching the relevant foreign key
+```
