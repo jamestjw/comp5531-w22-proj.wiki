@@ -34,9 +34,11 @@ Returns the first record that matches the condition
 #### Record::find_by_column_name('column_value') -> Record ?? null
 This does the same as Record::find_by(array('column_name'=>'column_value'))
 
-#### $record.save() 
-For now, this method saves a new record.
-TODO: Make this method update a record
+#### Record::limit(5)->where(array('column_name'=>'column_value')) -> Record ?? null
+Limit the number of results in the result set
+
+#### $record->save() 
+Saves either a new record or updates an existing one.
 
 ## Associations
 ``` php
@@ -73,4 +75,49 @@ Associations can be assigned really easily like so,
 $discussion = Discussion::getAll()[0];
 $discussion->discussion_messages = array(new DiscussionMessage());
 $discussion->save() // This saves the discussion and the associated DiscussionMessage while attaching the relevant foreign key
+```
+
+## Preloading Associations
+Imagine the following scenario
+```php
+$discussions = Discussion::getAll();
+foreach($discussions as $discussion) {
+   foreach($discussion->discussion_messages as $discussion_message) {
+      echo $discussion_message->poll->id;
+   }
+}
+```
+Wouldn't it be nice if all the discussions, messages and polls can be fetched in one go? This is exactly what preloading renders possible.
+
+For instance, to indicate that you intend to preload just the messages of the `Discussion` model.
+
+```php
+Discussion::include("discussion_messages")
+```
+
+You can also preload multiple associations
+```php
+Discussion::include(["discussion_messages", "user"])
+// or alternatively
+Discussion::include("discussion_messages")->include("user")
+```
+
+You can also preload nested associations
+```php
+Discussion::include(["discussion_messages" => "poll"])
+```
+
+The nesting can be arbitrarily deep
+```php
+Discussion::include(["discussion_messages" => ["poll" => "poll_options"]])
+```
+
+To actually run the query, you would need to terminate it with a `where`, `find_by` or `getAll`, e.g.
+```php
+Discussion::include(["discussion_messages" => "poll"])->getAll()
+```
+
+This can also be chained with `limit`
+```php
+Discussion::include("discussion_messages")->limit(5)->getAll()
 ```
