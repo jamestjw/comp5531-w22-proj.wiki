@@ -37,6 +37,9 @@ This does the same as Record::find_by(array('column_name'=>'column_value'))
 #### Record::limit(5)->where(array('column_name'=>'column_value')) -> Record ?? null
 Limit the number of results in the result set
 
+#### Record::order(["created_at" => "desc"])->where(array('column_name'=>'column_value')) -> Record ?? null
+Sorts the results (this can be used with other methods like `limit`), works with both "desc" and "asc". 
+
 #### $record->save() 
 Saves either a new record or updates an existing one.
 
@@ -117,7 +120,8 @@ To actually run the query, you would need to terminate it with a `where`, `find_
 Discussion::include(["discussion_messages" => "poll"])->getAll()
 ```
 
-This can also be chained with `limit`
+This can also be chained with `limit` or `order`
 ```php
 Discussion::include("discussion_messages")->limit(5)->getAll()
+Discussion::include("discussion_messages")->order(["updated_at" => "asc"])->getAll()
 ```
