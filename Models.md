@@ -125,3 +125,24 @@ This can also be chained with `limit` or `order`
 Discussion::include("discussion_messages")->limit(5)->getAll()
 Discussion::include("discussion_messages")->order(["updated_at" => "asc"])->getAll()
 ```
+
+## Joins
+Joining tables in SQL is a common operation.
+```php
+Record::joins("association_name")->getAll()
+```
+
+For example:
+`Team::joins("team_members")->where(["user_id" => "2"])` generates the query 
+
+```sql
+SELECT teams.* from teams JOIN team_members ON team_members.team_id = teams.id WHERE user_id = 2;
+```
+
+
+
+This can also done with raw SQL (for more flexility), the following command produces the exact same query.
+
+```php
+Team::joins_raw_sql("JOIN team_members ON team_members.team_id = teams.id")->where(["user_id" => "2"])
+```
